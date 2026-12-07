@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <title>Одновимірна мінімізація | ДО</title>
+        <link rel="stylesheet" href="styles.css" />
+        <script src="algorithms.js" defer></script>
+        <script src="app.js" defer></script>
+    </head>
+    <body>
+        <main class="workspace">
+            <header class="page-header">
+                <h1>Одновимірна мінімізація</h1>
+            </header>
+
+            <section aria-labelledby="input-heading">
+                <h2 id="input-heading">Вихідні дані</h2>
+                <form id="form">
+                    <div class="fields">
+                        <label class="preset"
+                            >Контрольна функція
+                            <select id="preset">
+                                <option value="0">F1: квадратична</option>
+                                <option value="1">F2: поліноміальна</option>
+                                <option value="2">F3: модуль</option>
+                                <option value="custom">Власна функція</option>
+                            </select>
+                        </label>
+                        <label class="expression"
+                            >Цільова функція f(x)
+                            <input id="expr" value="(x-1.3)^2" required autocomplete="off" spellcheck="false" />
+                        </label>
+                        <label>Ліва межа a<input id="a" type="number" step="any" value="-4" required /></label>
+                        <label>Права межа b<input id="b" type="number" step="any" value="6" required /></label>
+                        <label>Точність ε<input id="eps" type="number" step="any" value="0.001" required /></label>
+                        <label>Відстань δ<input id="delta" type="number" step="any" value="0.0001" required /></label>
+                    </div>
+                    <div class="actions">
+                        <button type="submit">Розрахувати</button>
+                        <button type="button" class="secondary" id="all">Провести експерименти</button>
+                    </div>
+                    <p id="error" role="alert" hidden></p>
+                </form>
+            </section>
+
+            <div id="output" hidden>
+                <section aria-labelledby="result-heading">
+                    <h2 id="result-heading">Порівняння результатів</h2>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Результати методів">
+                        <table id="summary" aria-labelledby="result-heading"></table>
+                    </div>
+                </section>
+
+                <section aria-labelledby="plot-heading">
+                    <div class="section-heading">
+                        <h2 id="plot-heading">Графік цільової функції</h2>
+                        <div class="legend" aria-label="Позначення графіка">
+                            <span><i class="swatch curve"></i>f(x)</span>
+                            <span><i class="swatch dichotomy"></i>Дихотомія</span>
+                            <span><i class="swatch golden"></i>Золотий перетин</span>
+                        </div>
+                    </div>
+                    <div class="plot-grid">
+                        <figure>
+                            <figcaption>Початковий інтервал</figcaption>
+                            <svg
+                                id="plot"
+                                class="chart"
+                                role="img"
+                                aria-label="Графік цільової функції на початковому інтервалі"
+                            ></svg>
+                        </figure>
+                        <figure>
+                            <figcaption>Окіл знайденого мінімуму</figcaption>
+                            <svg
+                                id="zoom"
+                                class="chart"
+                                role="img"
+                                aria-label="Збільшений графік в околі знайденого мінімуму"
+                            ></svg>
+                        </figure>
+                    </div>
+                </section>
+
+                <section aria-labelledby="trace-heading">
+                    <h2 id="trace-heading">Таблиці ітерацій</h2>
+                    <div id="traces"></div>
+                </section>
+            </div>
+
+            <section id="experiment" aria-labelledby="experiment-heading" hidden>
+                <div class="section-heading">
+                    <h2 id="experiment-heading">Дослідницька частина</h2>
+                    <button id="download" type="button" class="secondary">Завантажити CSV</button>
+                </div>
+                <div class="experiment-controls">
+                    <label
+                        >Контрольна функція
+                        <select id="experiment-preset">
+                            <option value="F1">F1: квадратична</option>
+                            <option value="F2">F2: поліноміальна</option>
+                            <option value="F3">F3: модуль</option>
+                        </select>
+                    </label>
+                    <div class="legend">
+                        <span><i class="swatch dichotomy"></i>Дихотомія</span
+                        ><span><i class="swatch golden"></i>Золотий перетин</span>
+                    </div>
+                </div>
+                <div class="research-grid">
+                    <figure>
+                        <figcaption>Кількість ітерацій залежно від ε</figcaption>
+                        <svg
+                            id="iterations-chart"
+                            class="chart"
+                            role="img"
+                            aria-label="Порівняння кількості ітерацій"
+                        ></svg>
+                    </figure>
+                    <figure>
+                        <figcaption>Кількість обчислень f(x) залежно від ε</figcaption>
+                        <svg
+                            id="calls-chart"
+                            class="chart"
+                            role="img"
+                            aria-label="Порівняння кількості обчислень функції"
+                        ></svg>
+                    </figure>
+                    <figure>
+                        <figcaption>Вплив δ/ε на кількість обчислень f(x)</figcaption>
+                        <svg
+                            id="delta-chart"
+                            class="chart"
+                            role="img"
+                            aria-label="Кількість обчислень функції методом дихотомії"
+                        ></svg>
+                    </figure>
+                </div>
+                <div class="table-wrap experiment-table" tabindex="0" role="region" aria-label="Усі експерименти">
+                    <table id="experimentTable" aria-labelledby="experiment-heading"></table>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>
